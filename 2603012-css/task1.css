@@ -1,0 +1,103 @@
+/* =====================================================================
+   task1.css  -  EXTERNAL style sheet for task1.html   (Lab 10: CSS)
+   Syntax of every rule:   selector { property: value; }
+   ===================================================================== */
+
+
+/* COMMENT 1 - UNIVERSAL selector (*): matches every element on the page.
+   Here it makes width/height include padding and border. */
+* {
+  box-sizing: border-box;
+}
+
+
+/* COMMENT 2 - ELEMENT (type) selector: targets every <body> tag. */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f6f8fa;
+  color: #222222;
+}
+
+
+/* COMMENT 3 - GROUPING selector (h1, h2): one rule shared by two elements,
+   separated by a comma, so the declarations are written only once. */
+h1, h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #1b4d3e;
+}
+
+h2 {
+  border-bottom: 2px solid #1b4d3e;
+  padding-bottom: 4px;
+}
+
+
+/* ID selector (#): matches the ONE element with id="page-header".
+   An id must be unique on the page. */
+#page-header {
+  text-align: center;
+  background-color: #e3f1ec;
+  padding: 10px 20px;
+  border-radius: 8px;
+}
+
+
+/* CLASS selector (.): matches every element with class="lead".
+   EXTERNAL color #1 of 3 - this is a conflicting color: crimson.
+   The internal <style> block says royalblue and the inline style says seagreen.
+   WINNER = seagreen (inline). Inline styles have the highest specificity,
+   so they override both this external rule and the internal rule. */
+.lead {
+  color: crimson;
+  font-size: 1.1em;
+}
+
+
+/* DESCENDANT combinator (space): any <a> anywhere inside .link-list. */
+.link-list a {
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* CHILD combinator (>): only <li> that is a DIRECT child of <ul>. */
+ul > li {
+  margin-bottom: 8px;
+}
+
+
+/* ATTRIBUTE selector: links whose href STARTS WITH "https" (secure, external)
+   are green and bold... */
+a[href^="https"] {
+  color: green;
+  font-weight: bold;
+}
+
+/* ...while links that END WITH ".html" (my own local pages) are blue. */
+a[href$=".html"] {
+  color: #0b5cad;
+}
+
+
+/* Footer text (element selector with a descendant combinator) */
+footer p {
+  text-align: center;
+  font-size: 0.85em;
+  color: #666666;
+}
+
+
+/* COMMENT 4 - A RULE SWITCHED OFF BY COMMENTING IT OUT.
+   Because it sits inside a comment, the browser ignores it, so the
+   <h2> headings are NOT turned uppercase. Remove the comment markers
+   around the rule below to switch it back on.
+
+h2 {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+   (end of the switched-off rule) */

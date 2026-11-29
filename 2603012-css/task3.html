@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 3 - My Study Notes</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    /* ---------------------------------------------------------------
+       REQUIREMENT 2 - font sizes in px, em and rem
+         px  : fixed size            -> html { font-size: 16px }
+         rem : relative to <html>    -> h1 { font-size: 2.4rem }
+         em  : relative to parent    -> h2 { font-size: 1.5em }
+       --------------------------------------------------------------- */
+    html {
+      font-size: 16px;                          /* px */
+    }
+
+    /* REQUIREMENT 1 - SANS-SERIF font stack for the normal text.
+       Every stack ends with a GENERIC family (sans-serif / serif / monospace)
+       so the browser always has a fallback. */
+    body {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;     /* ends in sans-serif */
+      line-height: 1.7;                                       /* line-height (unitless) */
+      color: #222222;
+      background-color: #fbfaf7;
+    }
+
+    /* SERIF font stack for the headings */
+    h1, h2 {
+      font-family: Georgia, "Times New Roman", serif;         /* ends in serif */
+      color: #1b4d3e;
+    }
+
+    h1 {
+      font-size: 2.4rem;                  /* rem */
+      text-align: center;                 /* text-align: center */
+      text-transform: uppercase;          /* text-transform: uppercase */
+      letter-spacing: 4px;                /* letter-spacing */
+    }
+
+    h2 {
+      font-size: 1.5em;                   /* em */
+      font-weight: 700;                   /* font-weight */
+      font-variant: small-caps;           /* font-variant */
+    }
+
+    p {
+      text-align: justify;                /* text-align: justify */
+    }
+
+    .subtitle {
+      text-align: center;
+      text-transform: capitalize;         /* text-transform: capitalize (first letter of each word) */
+      color: #666666;
+    }
+
+    .intro {
+      font-style: italic;                 /* font-style */
+      letter-spacing: 0.5px;              /* letter-spacing */
+    }
+
+    /* The FONT SHORTHAND, used once:
+       font: style  variant  weight  size/line-height  family-stack */
+    .highlight {
+      font: italic small-caps 600 1.1rem/1.8 Georgia, "Times New Roman", serif;
+      color: #8a3b12;
+    }
+
+    /* MONOSPACE font stack for the code line */
+    code {
+      font-family: "Courier New", Consolas, "Liberation Mono", monospace;   /* ends in monospace */
+      font-size: 0.95em;
+      background-color: #ececec;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* ---------------------------------------------------------------
+       REQUIREMENT 3 - link pseudo-classes in the CORRECT ORDER:
+       LoVe HAte  =  :link  ->  :visited  ->  :hover  ->  :active
+       (all four have equal specificity, so the LAST matching rule wins.
+        If the order is wrong, e.g. :hover before :visited, hover stops working
+        on visited links.)
+       --------------------------------------------------------------- */
+    a:link {
+      color: #0b5cad;                     /* link not yet visited */
+      text-decoration: none;
+    }
+
+    a:visited {
+      color: #6a3fa0;                     /* link already visited */
+    }
+
+    a:hover {
+      color: #d9480f;                     /* mouse is over the link */
+      text-decoration: underline;
+    }
+
+    a:active {
+      color: #c00000;                     /* link is being clicked */
+    }
+
+    a:focus {
+      outline: 3px solid #f2b705;         /* keyboard focus (Tab key) - only sets outline */
+      outline-offset: 2px;
+    }
+
+    /* ---------------------------------------------------------------
+       REQUIREMENT 4 - text box with an input:focus style
+       --------------------------------------------------------------- */
+    label {
+      font-weight: bold;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      max-width: 360px;
+      padding: 8px 10px;
+      border: 2px solid #999999;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #1b4d3e;
+      background-color: #eefaf4;
+      box-shadow: 0 0 6px rgba(27, 77, 62, 0.6);
+    }
+
+    /* ---------------------------------------------------------------
+       REQUIREMENT 5 - list of five subjects
+       :nth-child(odd / even) = zebra stripes
+       :first-child / :last-child = special first and last items
+       :hover = hover color (written AFTER the stripes so it wins)
+       --------------------------------------------------------------- */
+    #subjects {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border: 2px solid #1b4d3e;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    #subjects li {
+      padding: 10px 16px;
+    }
+
+    #subjects li:nth-child(odd) {
+      background-color: #ffffff;
+    }
+
+    #subjects li:nth-child(even) {
+      background-color: #e3f1ec;
+    }
+
+    #subjects li:first-child {
+      font-weight: bold;
+      color: #ffffff;
+      background-color: #1b4d3e;          /* first item = dark header-style row */
+    }
+
+    #subjects li:last-child {
+      font-style: italic;
+      border-bottom: 4px solid #1b4d3e;   /* last item gets a thick bottom edge */
+    }
+
+    #subjects li:hover {
+      background-color: #ffe08a;          /* hover color */
+      color: #222222;                     /* keeps the text readable on the first row too */
+      cursor: pointer;
+    }
+
+    /* ---------------------------------------------------------------
+       REQUIREMENT 6 - :not() used once.
+       Every <li> EXCEPT the last one gets a thin separator line.
+       --------------------------------------------------------------- */
+    #subjects li:not(:last-child) {
+      border-bottom: 1px solid #b9d7cc;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>My Study Notes</h1>
+  <p class="subtitle">notes from my web development lab</p>
+
+  <h2>Why CSS?</h2>
+  <p class="intro">CSS controls how a web page looks, while HTML controls what is on it.</p>
+  <p>
+    HTML gives a page its structure, but CSS gives it colors, fonts, spacing and
+    layout. Keeping the two apart makes a website easier to change and easier to
+    maintain, because one style sheet can restyle every page at once.
+  </p>
+  <p class="highlight">Remember: the last matching rule with equal specificity wins.</p>
+
+  <h2>A Code Line</h2>
+  <p>This is the rule that makes text green: <code>p { color: green; }</code></p>
+
+  <h2>Useful Links</h2>
+  <p>
+    <a href="https://developer.mozilla.org/en-US/docs/Web/CSS">MDN CSS reference</a> |
+    <a href="https://www.w3schools.com/css/">W3Schools CSS tutorial</a> |
+    <a href="task4.html">Next: My Semester page</a>
+  </p>
+
+  <h2>Quick Note</h2>
+  <p>
+    <label for="note">Type a note and notice the box change when you click inside it:</label><br>
+    <input type="text" id="note" name="note" placeholder="Click here to focus...">
+  </p>
+
+  <h2>My Subjects</h2>
+  <ul id="subjects">
+    <li>Programming Fundamentals</li>
+    <li>Foundational Maths</li>
+    <li>Applied Physics</li>
+    <li>Functional English</li>
+    <li>Applications of ICT</li>
+  </ul>
+
+</body>
+</html>
